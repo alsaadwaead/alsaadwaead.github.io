@@ -3,29 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>السعد وعد للتجارة العامة</title>
-<meta name="description" content="AL SAAD WAEAD GENERAL TRADING - L.L.C - O.P.C — توزيع المياه المعدنية في مدينة العين">
+<title>السعد وعد للتجارة العامة | توزيع المياه المعدنية في العين</title>
+<meta name="description" content="AL SAAD WAEAD GENERAL TRADING - L.L.C - O.P.C — توزيع المياه المعدنية بالجملة والتجزئة داخل مدينة العين">
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:#f4f9fb;color:#12303c}
-main{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}
-img{width:120px;height:120px;border-radius:24px}
-h1{font-size:2rem;margin:20px 0 6px}
-.en{direction:ltr;color:#3d6472;font-weight:600}
-p{line-height:1.9;font-size:1.05rem}
-.card{background:#fff;border:1px solid #dcebf0;border-radius:16px;padding:20px;margin-top:24px;text-align:right}
-a{color:#0b6e99;font-weight:700;text-decoration:none}
+:root{
+  --ink:#0d2f3d; --muted:#4a6b78; --brand:#0b7fab; --brand-dark:#075e80;
+  --bg:#f2f8fb; --card:#ffffff; --line:#dcebf0; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+a{color:var(--brand);font-weight:700;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.nav img{width:44px;height:44px;border-radius:12px}
+.nav .name{font-weight:800}
+.nav nav{margin-inline-start:auto;display:flex;gap:18px;font-size:.95rem}
+.nav nav a{color:var(--muted);font-weight:600}
+.nav nav a:hover{color:var(--brand)}
+main{max-width:960px;margin:0 auto;padding:0 20px 90px}
+.hero{text-align:center;padding:64px 0 40px}
+.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 12px 32px rgba(11,127,171,.18)}
+.hero h1{font-size:2.2rem;margin:22px 0 6px}
+.en{direction:ltr;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.hero p{line-height:1.9;font-size:1.1rem;color:var(--muted);max-width:620px;margin:16px auto 0}
+.cta{display:inline-block;margin-top:26px;background:var(--brand);color:#fff;padding:14px 34px;border-radius:999px;font-size:1.05rem;transition:background .2s,transform .2s}
+.cta:hover{background:var(--brand-dark);transform:translateY(-2px)}
+section{padding:36px 0 8px}
+section h2{font-size:1.5rem;margin:0 0 18px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(13,47,61,.08)}
+.card .size{font-size:2rem;font-weight:800;color:var(--brand)}
+.card p{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+.step .num{width:40px;height:40px;margin:0 auto 12px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{color:var(--muted);line-height:1.8;margin:0}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;line-height:2}
+footer{text-align:center;color:var(--muted);padding:28px 20px;font-size:.9rem;line-height:1.9}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:10;background:#22a35a;color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;box-shadow:0 10px 24px rgba(34,163,90,.35);transition:transform .2s}
+.wa-float:hover{transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (max-width:560px){.nav nav{display:none}.hero h1{font-size:1.7rem}}
 </style>
 </head>
 <body>
+
+<!-- ====== إعدادات سهلة التعديل: غيّر القيم هنا فقط ====== -->
+<script>
+const SITE = {
+  companyAr: "السعد وعد للتجارة العامة",
+  companyEn: "AL SAAD WAEAD GENERAL TRADING - L.L.C - O.P.C",
+  tagline: "توزيع المياه المعدنية بالجملة والتجزئة داخل مدينة العين، بالكرتون وبأسعار تناسب البيوت والمحلات والشركات.",
+  whatsapp: "971552058302",
+  whatsappDisplay: "+971 55 205 8302",
+  address: "المنطقة الصناعية، ليتاق، العين، الإمارات العربية المتحدة",
+  sizes: [
+    { size: "220", note: "مناسب للضيافة والمكاتب والمناسبات" },
+    { size: "330", note: "الحجم العملي اليومي للبيت والشغل" },
+    { size: "500", note: "الأكثر طلبًا للبيوت والمحلات" }
+  ]
+};
+</script>
+
+<header>
+  <div class="nav">
+    <img src="icon.png" alt="شعار السعد وعد">
+    <span class="name" data-bind="companyAr"></span>
+    <nav>
+      <a href="#products">المقاسات</a>
+      <a href="#order">طريقة الطلب</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<img src="icon.png" alt="شعار السعد وعد">
-<h1>السعد وعد للتجارة العامة</h1>
-<div class="en">AL SAAD WAEAD GENERAL TRADING - L.L.C - O.P.C</div>
-<p>توزيع المياه المعدنية بالجملة والتجزئة داخل مدينة العين.</p>
-<div class="card">
-<p><strong>العنوان:</strong> المنطقة الصناعية، ليتاق، العين، الإمارات العربية المتحدة</p>
-<p><strong>واتساب الطلبات:</strong> <a href="https://wa.me/971552058302">+971 55 205 8302</a></p>
-</div>
+  <div class="hero reveal">
+    <img src="icon.png" alt="شعار السعد وعد">
+    <h1 data-bind="companyAr"></h1>
+    <div class="en" data-bind="companyEn"></div>
+    <p data-bind="tagline"></p>
+    <a class="cta" data-wa href="#" target="_blank" rel="noopener">اطلب واتساب دلوقتي</a>
+  </div>
+
+  <section id="products" class="reveal">
+    <h2>مقاسات المياه بالكرتون</h2>
+    <div class="grid" id="sizes"></div>
+  </section>
+
+  <section id="order" class="reveal">
+    <h2>طريقة الطلب</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><p>ابعت رسالة واتساب بالمقاس والكمية اللي محتاجها</p></div>
+      <div class="step"><div class="num">2</div><p>ابعت اللوكيشن داخل مدينة العين عشان نوصل لبابك</p></div>
+      <div class="step"><div class="num">3</div><p>بنأكد الطلب والسعر ونوصل في الميعاد المتفق عليه</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>تواصل معنا</h2>
+    <div class="contact">
+      <div><strong>العنوان:</strong> <span data-bind="address"></span></div>
+      <div><strong>واتساب الطلبات:</strong> <a data-wa href="#" target="_blank" rel="noopener"><span data-bind="whatsappDisplay"></span></a></div>
+      <div><strong>نطاق التوصيل:</strong> مدينة العين</div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div data-bind="companyAr"></div>
+  <div class="en" data-bind="companyEn"></div>
+</footer>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener">واتساب</a>
+
+<script>
+document.querySelectorAll("[data-bind]").forEach(el => { el.textContent = SITE[el.dataset.bind] || ""; });
+document.querySelectorAll("[data-wa]").forEach(el => { el.href = "https://wa.me/" + SITE.whatsapp; });
+document.getElementById("sizes").innerHTML = SITE.sizes.map(s =>
+  `<div class="card"><div class="size">${s.size}</div><p>${s.note}</p></div>`).join("");
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
